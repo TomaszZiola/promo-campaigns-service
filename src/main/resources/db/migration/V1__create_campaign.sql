@@ -7,5 +7,5 @@ CREATE TABLE campaign (
     status VARCHAR NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     version BIGINT NOT NULL DEFAULT 0,
-    CONSTRAINT endsAfterStart CHECK (ends_at > starts_at)
-)
+    CONSTRAINT ends_after_start CHECK (ends_at > starts_at)
+);
