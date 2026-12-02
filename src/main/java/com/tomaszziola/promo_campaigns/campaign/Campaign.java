@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -34,7 +35,8 @@ public class Campaign {
     @Enumerated(STRING)
     private CampaignStatus status;
 
-    @Column(updatable = false, insertable = false)
+    @Column(updatable = false)
+    @CreationTimestamp()
     private Instant createdAt;
 
     @Version

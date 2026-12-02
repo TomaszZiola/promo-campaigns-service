@@ -23,7 +23,7 @@ public class CampaignService {
                 request.endsAt()
         );
 
-        return CampaignResponse.from(repository.save(campaign));
+        return CampaignResponse.from(repository.saveAndFlush(campaign));
     }
 
     @Transactional(readOnly = true)
