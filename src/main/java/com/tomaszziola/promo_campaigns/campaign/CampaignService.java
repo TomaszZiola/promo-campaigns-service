@@ -1,5 +1,7 @@
 package com.tomaszziola.promo_campaigns.campaign;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,5 +32,11 @@ public class CampaignService {
     public CampaignResponse getById(UUID id) {
         var campaign = repository.findById(id).orElseThrow(() -> new CampaignNotFoundException(id));
         return CampaignResponse.from(campaign);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<CampaignResponse> findAll(Pageable pageable) {
+        return repository.findAll(pageable)
+                .map(CampaignResponse::from);
     }
 }

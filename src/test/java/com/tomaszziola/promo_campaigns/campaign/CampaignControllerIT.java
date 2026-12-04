@@ -1,6 +1,7 @@
 package com.tomaszziola.promo_campaigns.campaign;
 
 import com.tomaszziola.promo_campaigns.TestcontainersConfiguration;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -22,6 +23,14 @@ CampaignControllerIT {
 
     @Autowired
     MockMvcTester mvc;
+
+    @Autowired
+    CampaignRepository repository;
+
+    @BeforeEach
+    void cleanDatabase() {
+        repository.deleteAll();
+    }
 
     @Test
     void shouldCreateAndReturnCampaign() {
@@ -70,5 +79,39 @@ CampaignControllerIT {
         assertThat(response).bodyJson()
                 .extractingPath("$.detail")
                 .isEqualTo("endsAt must be after startsAt");
+    }
+
+    @Test
+    void shouldReturnPageOfCampaigns() {
+        createCampaign("Spring sale");
+        createCampaign("Summer sale");
+
+        var response = mvc.get()
+                .uri("/campaigns?page=0&size=10&sort=createdAt,desc")
+                .exchange();
+
+        assertThat(response).hasStatus(OK);
+        assertThat(response).bodyJson()
+                .extractingPath("$.content[*].name")
+                .asArray()
+                .containsExactly("Summer sale", "Spring sale");
+    }
+
+    private void createCampaign(String name) {
+        var body = """
+                      {
+                  "name": "%s",
+                  "discountPercent": 10,
+                  "startsAt": "2027-01-01T00:00:00Z",
+                  "endsAt": "2027-01-31T00:00:00Z"
+                }
+                """.formatted(name);
+
+        var response = mvc.post().uri("/campaigns")
+                .contentType(APPLICATION_JSON)
+                .content(body)
+                .exchange();
+
+        assertThat(response).hasStatus(CREATED);
     }
 }
