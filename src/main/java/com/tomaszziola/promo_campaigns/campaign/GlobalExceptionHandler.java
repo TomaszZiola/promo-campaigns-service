@@ -14,8 +14,8 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ProblemDetail handleIllegalArgumentException(IllegalArgumentException exception) {
+    @ExceptionHandler(InvalidCampaignPeriodException.class)
+    public ProblemDetail handleInvalidCampaignPeriodException(InvalidCampaignPeriodException exception) {
         return ProblemDetail.forStatusAndDetail(BAD_REQUEST, exception.getMessage());
     }
 

@@ -47,7 +47,7 @@ public class Campaign {
 
     public Campaign(String name, int discountPercent, Instant startsAt, Instant endsAt) {
         if (!endsAt.isAfter(startsAt)) {
-            throw new IllegalArgumentException("endsAt must be after startsAt");
+            throw new InvalidCampaignPeriodException();
         }
         this.name = name;
         this.discountPercent = discountPercent;
